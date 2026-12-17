@@ -1,2 +1,2 @@
-age = int(input())
-print(f"Next year: {age + 1}")
+name = input("Enter your name: ")
+print("Hi,", name)
