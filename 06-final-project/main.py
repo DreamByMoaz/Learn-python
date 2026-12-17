@@ -24,5 +24,8 @@ while choice != "0":
                 print("Error: Cannot divide by zero.")
             else:
                 print("Result:", a / b)
-    elif choice != "0":
-        print("Invalid option. Please try again.")
+    elif choice == "0":
+        print("End of program.")
+    else:
+        print("Unknown option. Please try again.")
+#added a comment to indicate the end of the program
