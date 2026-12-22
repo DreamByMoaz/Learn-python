@@ -8,7 +8,7 @@ A repository with my Python learning exercises, ending with a final project: a s
 python3 06-final-project/main.py
 ```
 
-## Features
+## Features 
 
 - Menu-driven calculator that repeats until you choose `0`
 - Addition, subtraction, multiplication and division
