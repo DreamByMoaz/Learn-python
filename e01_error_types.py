@@ -1,0 +1,3 @@
+print(2 + 3 )
+print (1/0)
+print(2 * 3)
