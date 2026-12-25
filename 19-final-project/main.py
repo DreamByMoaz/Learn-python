@@ -14,16 +14,42 @@ def save(path, expenses):
         for amount in expenses:
             file.write(f"{amount}\n")
 
+def amount(text):
+    try:
+        n = int(text)
+        if n > 0:
+            return n
+    except ValueError:
+        pass
+    return None
+
 def total(expenses):
     return sum(expenses)
 
 def main():
-    expenses = load("expenses.txt")
+    path = "expenses.txt"
+    try:
+        expenses = load(path)
+        for n in expenses:
+            if n <= 0:
+                raise ValueError("Invalid amount in the file")
+    except (ValueError, OSError):
+        print("Cannot read the data")
+        return
     while True:
         choice = input("1 add, 2 total, 0 exit: ")
         if choice == "1":
-            expenses.append(int(input("Cents: ")))
-            save("expenses.txt", expenses)
+            result = amount(input("Cents: "))
+            if result is None:
+                print("Invalid amount")
+            else:
+                new_list = expenses + [result]
+                try:
+                    save(path, new_list)
+                except OSError:
+                    print("Cannot save the data")
+                    return
+                expenses = new_list
         elif choice == "2":
             print(total(expenses))
         elif choice == "0":
