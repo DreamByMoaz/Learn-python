@@ -1,0 +1,12 @@
+let x = 20;
+let y = 3.14;
+let s = "ABC";
+let b = true;
+const MAX = 100;
+x += 5;
+console.log(`Result: ${x}`);
+console.log(y);
+console.log(s);
+console.log(b);
+console.log(MAX);
+console.log(5 / 2);
